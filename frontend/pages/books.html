@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang = "eng">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Books — LibraryOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="../css/style.css"/>
+
+</head>
+
+<body>
+
+    <aside class = "sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">📚</span>
+            <span class="logo-text">LibraryOS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="../index.html"       class="nav-item" data-page="dashboard"><span class="nav-icon">⬡</span> Dashboard</a>
+            <a href="books.html"          class="nav-item active" data-page="books"><span class="nav-icon">◈</span> Books</a>
+            <a href="members.html"        class="nav-item" data-page="members"><span class="nav-icon">◉</span> Members</a>
+            <a href="borrows.html"        class="nav-item" data-page="borrows"><span class="nav-icon">◎</span> Borrows</a>
+            <a href="overdue.html"        class="nav-item" data-page="overdue"><span class="nav-icon">⚠</span> Overdue</a>
+        </nav>
+        <div class="sidebar-footer">
+            <span class="api-status" id="apiStatus">● connecting...</span>
+        </div>
+
+
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="page-title">Books</h1>
+                <p class="page-subtitle">Manage your library collection</p>
+            </div>
+            <div class="topbar-right">
+                <input type="text" class="search-input" id="bookSearch" placeholder="Search books…"/>
+                <button class="btn-primary" id="openAddBook">＋ Add Book</button>
+            </div>
+        </header>
+
+        <!-- Add Book Form (hidden by default) -->
+        <section class="form-card" id="addBookForm" style="display:none">
+            <h3 class="form-title">Add New Book</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="b_title" placeholder="Book title"/>
+                </div>
+                <div class="form-group">
+                    <label>Author *</label>
+                    <input type="text" id="b_author" placeholder="Author name"/>
+                </div>
+                <div class="form-group">
+                    <label>Genre</label>
+                    <input type="text" id="b_genre" placeholder="e.g. Fiction, Science"/>
+                </div>
+                <div class="form-group">
+                    <label>ISBN</label>
+                    <input type="text" id="b_isbn" placeholder="ISBN number"/>
+                </div>
+                <div class="form-group">
+                    <label>Total Copies</label>
+                    <input type="number" id="b_copies" value="1" min="1"/>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn-primary" id="submitBook">Save Book</button>
+                <button class="btn-ghost" id="cancelBook">Cancel</button>
+            </div>
+            <div class="form-msg" id="bookMsg"></div>
+        </section>
+
+        <!-- Books Table -->
+        <section class="section-block">
+            <div class="table-wrap">
+                <table class="lib-table" id="booksTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Genre</th>
+                            <th>ISBN</th>
+                            <th>Copies</th>
+                            <th>Available</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="booksBody">
+                        <tr><td colspan="8" class="loading-row">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Edit Book Modal -->
+    <div class="modal-overlay" id="editModal" style="display:none">
+        <div class="modal-box">
+            <h3 class="form-title">Edit Book</h3>
+            <input type="hidden" id="edit_id"/>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="edit_title"/>
+                </div>
+                <div class="form-group">
+                    <label>Author</label>
+                    <input type="text" id="edit_author"/>
+                </div>
+                <div class="form-group">
+                    <label>Genre</label>
+                    <input type="text" id="edit_genre"/>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn-primary" id="saveEdit">Update Book</button>
+                <button class="btn-ghost"   id="closeEdit">Cancel</button>
+            </div>
+            <div class="form-msg" id="editMsg"></div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/books.js"></script>
+
+</body>
+</html>

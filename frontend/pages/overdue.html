@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Overdue — LibraryOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+
+<body>
+ 
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">📚</span>
+      <span class="logo-text">LibraryOS</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="../index.html" class="nav-item"><span class="nav-icon">⬡</span> Dashboard</a>
+      <a href="books.html"    class="nav-item"><span class="nav-icon">◈</span> Books</a>
+      <a href="members.html"  class="nav-item"><span class="nav-icon">◉</span> Members</a>
+      <a href="borrows.html"  class="nav-item"><span class="nav-icon">◎</span> Borrows</a>
+      <a href="overdue.html"  class="nav-item active"><span class="nav-icon">⚠</span> Overdue</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="api-status" id="apiStatus">● connecting...</span>
+    </div>
+  </aside>
+ 
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Overdue Books</h1>
+        <p class="page-subtitle">Books past their due date — not yet returned</p>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-primary" onclick="loadOverdue()">↺ Refresh</button>
+      </div>
+    </header>
+ 
+    <!-- Alert Banner -->
+    <div class="alert-banner" id="alertBanner" style="display:none">
+      <span class="alert-icon">⚠</span>
+      <span id="alertText"></span>
+    </div>
+ 
+    <!-- Overdue Table -->
+    <section class="section-block">
+      <div class="table-wrap">
+        <table class="lib-table">
+          <thead>
+            <tr>
+              <th>Record ID</th>
+              <th>Book Title</th>
+              <th>Borrowed By</th>
+              <th>Borrow Date</th>
+              <th>Due Date</th>
+              <th>Days Overdue</th>
+              <th>Est. Fine (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="overdueBody">
+            <tr><td colspan="7" class="loading-row">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+ 
+  </main>
+ 
+  <script src="../js/api.js"></script>
+  <script src="../js/overdue.js"></script>
+</body>
+</html>

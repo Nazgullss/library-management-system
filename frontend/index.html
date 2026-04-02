@@ -1,0 +1,136 @@
+<!-- This is the dashboard page -->
+<!DOCTYPE html>
+<html lang = "eng">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Library_OS</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+        <link rel="stylesheet" href="css/style.css"/>
+
+    </head>
+
+    <body>
+       <!-- ── Sidebar Navigation ── --> 
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">LibraryOS</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html"     class="nav-item active"     data-page="dashboard"> <span class="nav-icon">⬡</span> Dashboard </a>
+                <a href="pages/books.html"    class="nav-item" data-page="books"> <span class="nav-icon">◈</span> Books </a>
+                <a href="pages/members.html"  class="nav-item" data-page="members"> <span class="nav-icon">◉</span> Members </a>
+                <a href="pages/borrows.html"  class="nav-item" data-page="borrows"> <span class="nav-icon">◎</span> Borrows </a>
+                <a href="pages/overdue.html"  class="nav-item" data-page="overdue"> <span class="nav-icon">⚠</span> Overdue </a>
+            </nav>
+            <div class="sidebar-footer">
+                <span class="api-status" id="apiStatus">● connecting...</span>
+            </div>
+
+            
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class = "main-content"> 
+            <!-- TOP BAR -->
+            <header class="topbar">
+              <div class="topbar-left">
+                <h1 class="page-title">Dashboard</h1>
+                <p class="page-subtitle">Library overview at a glance</p>
+              </div>
+              <div class="topbar-right">
+                <span class="today-date" id="todayDate"></span>
+              </div>
+            </header>
+
+            <!-- Stat Cards -->
+            <section class="stats-grid" id="statsGrid">
+
+              <div class="stat-card" data-color="gold">
+                <div class="stat-icon">📖</div>
+                <div class="stat-body">
+                  <div class="stat-number" id="totalBooks">—</div>
+                  <div class="stat-label">Total Books</div>
+                </div>
+                <div class="stat-bg-text"></div>
+              </div>
+
+              <div class="stat-card" data-color="teal">
+                <div class="stat-icon">👤</div>
+                <div class="stat-body">
+                  <div class="stat-number" id="activeMembers">—</div>
+                  <div class="stat-label">Active Members</div>
+                </div>
+                <div class="stat-bg-text"></div>
+              </div>
+
+              <div class="stat-card" data-color="blue">
+                <div class="stat-icon">🔄</div>
+                <div class="stat-body">
+                  <div class="stat-number" id="activeBorrows">—</div>
+                  <div class="stat-label">Active Borrows</div>
+                </div>
+                <div class="stat-bg-text"></div>
+              </div>
+
+              <div class="stat-card" data-color="red">
+                <div class="stat-icon">⏰</div>
+                <div class="stat-body">
+                  <div class="stat-number" id="overdueBooks">—</div>
+                  <div class="stat-label">Overdue Books</div>
+                </div>
+                <div class="stat-bg-text"></div>
+              </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="section-block">
+              <h2 class="section-title">Quick Actions</h2>
+              <div class="quick-actions">
+                <button class="action-btn" onclick="window.location.href='pages/books.html#add'">
+                  <span>＋</span> Add Book
+                </button>
+                <button class="action-btn" onclick="window.location.href='pages/members.html#add'">
+                  <span>＋</span> Register Member
+                </button>
+                <button class="action-btn" onclick="window.location.href='pages/borrows.html#borrow'">
+                  <span>↗</span> Issue Book
+                </button>
+                <button class="action-btn" onclick="window.location.href='pages/borrows.html#return'">
+                  <span>↙</span> Return Book
+                </button>
+              </div>
+            </section>
+
+            <!-- Recent Borrows Table -->
+            <section class="section-block">
+              <h2 class="section-title">Recent Borrow Activity</h2>
+              <div class="table-wrap">
+                <table class="lib-table" id="recentTable">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Book Title</th>
+                      <th>Member</th>
+                      <th>Borrow Date</th>
+                      <th>Due Date</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentBody">
+                    <tr><td colspan="6" class="loading-row">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+        </main>
+
+      <script src="js/api.js"></script>
+      <script src="js/dashboard.js"></script>
+    </body>
+
+</html>

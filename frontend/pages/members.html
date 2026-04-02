@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Members — LibraryOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">📚</span>
+            <span class="logo-text">LibraryOS</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="../index.html" class="nav-item"><span class="nav-icon">⬡</span> Dashboard</a>
+            <a href="books.html"    class="nav-item"><span class="nav-icon">◈</span> Books</a>
+            <a href="members.html"  class="nav-item active"><span class="nav-icon">◉</span> Members</a>
+            <a href="borrows.html"  class="nav-item"><span class="nav-icon">◎</span> Borrows</a>
+            <a href="overdue.html"  class="nav-item"><span class="nav-icon">⚠</span> Overdue</a>
+        </nav>
+        <div class="sidebar-footer">
+            <span class="api-status" id="apiStatus">● connecting...</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="page-title">Members</h1>
+                <p class="page-subtitle">Manage library memberships</p>
+            </div>
+            <div class="topbar-right">
+                <input type="text" class="search-input" id="memberSearch" placeholder="Search members…"/>
+                <button class="btn-primary" id="openAddMember">＋ Register Member</button>
+            </div>
+        </header>
+
+        <!-- Register Member Form -->
+        <section class="form-card" id="addMemberForm" style="display:none">
+            <h3 class="form-title">Register New Member</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="m_name" placeholder="Member's full name"/>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="m_email" placeholder="email@example.com"/>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" id="m_phone" placeholder="Phone number"/>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn-primary" id="submitMember">Register</button>
+                <button class="btn-ghost"   id="cancelMember">Cancel</button>
+            </div>
+            <div class="form-msg" id="memberMsg"></div>
+        </section>
+
+        <!-- Members Table -->
+        <section class="section-block">
+            <div class="table-wrap">
+                <table class="lib-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="membersBody">
+                        <tr><td colspan="7" class="loading-row">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Member History Modal -->
+    <div class="modal-overlay" id="historyModal" style="display:none">
+        <div class="modal-box modal-large">
+            <h3 class="form-title">Borrow History — <span id="historyMemberName"></span></h3>
+            <div class="table-wrap">
+                <table class="lib-table">
+                    <thead>
+                        <tr><th>#</th><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Fine</th></tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr><td colspan="6" class="loading-row">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="form-actions">
+                <button class="btn-ghost" id="closeHistory">Close</button>
+            </div>
+        </div>
+    </div>
+
+     
+    <script src="../js/api.js"></script>
+    <script src="../js/members.js"></script>
+
+
+</body>
+</html>
